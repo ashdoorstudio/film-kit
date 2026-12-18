@@ -53,7 +53,7 @@ Claude Code에서 아래 두 줄을 입력합니다.
 ## 영상 사이트 연결
 
 - 오픈아트: Claude Code에서 `claude mcp add --transport http openart https://mcp.openart.ai/mcp`
-- 힉스필드: Claude Code에서 `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` (유료 요금제 필요)
+- 힉스필드: Claude Code에서 `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` (유료 요금제 필요, **시험판** — 연결·견적은 확인했고 생성은 아직 충분히 시험하지 않았습니다. 오픈아트를 먼저 권합니다)
 
 연결 후 처음 쓸 때 브라우저가 열리면 로그인하면 됩니다. 자세한 방법은 `skills/film-kit/references/connect.md`에 있습니다.
 
