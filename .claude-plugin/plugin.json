@@ -1,7 +1,7 @@
 {
   "name": "ashdoor-film-kit",
   "description": "대본을 넣으면 인물·장소 시트, 컷 계획, 비용 견적까지 이끌어 주는 AI 영화 제작 도우미. 생성은 사용자의 오픈아트 계정에서 합니다.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "ASHDOOR STUDIO",
     "url": "https://ashdoor-studio.vercel.app"
