@@ -38,13 +38,13 @@ Claude에 한 줄만 쓰면 됩니다.
 Claude Code에서 아래 두 줄을 입력합니다.
 
 ```
-/plugin marketplace add [설치 주소 — 공개 후 채움]
+/plugin marketplace add ashdoorstudio/film-kit
 /plugin install ashdoor-film-kit@ashdoor
 ```
 
 설치한 뒤에는 **새 대화**를 시작하세요. 설치하던 대화에서는 키트가 잡히지 않습니다.
 
-압축 파일로 받은 경우: 압축을 푼 폴더 경로를 넣으면 됩니다.
+깃허브에 접속할 수 없거나 압축 파일로 받은 경우: 압축을 푼 폴더 경로를 넣으면 됩니다.
 ```
 /plugin marketplace add C:\내려받은곳\ashdoor-film-kit
 /plugin install ashdoor-film-kit@ashdoor
