@@ -1,0 +1,17 @@
+{
+  "name": "ashdoor",
+  "owner": {
+    "name": "ASHDOOR STUDIO"
+  },
+  "plugins": [
+    {
+      "name": "ashdoor-film-kit",
+      "source": "./",
+      "description": "대본 → AI 영화 제작 도우미 (인물·장소 시트, 컷 계획, 견적, 영상 생성, 검수, 이어 붙이기)"
+    }
+  ],
+  "metadata": {
+    "description": "ASHDOOR STUDIO의 무료 AI 영화 제작 도구 모음"
+  },
+  "description": "ASHDOOR STUDIO의 무료 AI 영화 제작 도구 모음"
+}
