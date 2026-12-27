@@ -59,6 +59,7 @@ AI는 인물을 정중앙·눈높이·정면에 둔다. 이것이 "AI 화면"의
 - 화면 안에 실제 광원 하나를 둔다: `a practical lamp in frame`.
 - 그늘을 "진짜 검정"으로 만들라고 쓰지 않는다(얼굴까지 어두워진다).
 - 스타일 줄: `Photorealistic live-action, natural skin texture with visible pores, restrained film grain, natural and practical light sources only.`
+- 간판·포장·화면의 글자는 읽히게 쓰지 않는다. AI가 글자를 틀리게 그려서 바로 티가 난다: `Signs, packaging and screens show only soft, unreadable shapes.` 꼭 필요한 글자는 편집에서 넣는다. 사용자가 글자를 원하면 틀릴 수 있다고 먼저 알려 준다.
 
 ## 9. 샷마다 끝 상태와 유지할 것
 
@@ -97,3 +98,4 @@ AI는 인물을 정중앙·눈높이·정면에 둔다. 이것이 "AI 화면"의
 4. 얼굴·의상이 시트와 같은가
 5. 주인공이 정중앙에 서 있는 샷이 있나(편집에서 10~15% 확대해 3분할 선으로 옮겨 살릴 수 있다)
 6. 그늘이 뿌옇게 떠 있거나 화면 전체가 한 색으로 물들었나
+7. 간판·포장에 틀린 글자가 읽히나

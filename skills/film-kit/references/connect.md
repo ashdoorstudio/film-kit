@@ -2,7 +2,7 @@
 
 ## 오픈아트 (기본)
 
-1. Claude 데스크톱 앱이나 claude.ai에서 **설정 → 커넥터 → 커스텀 커넥터 추가**를 누른다.
+1. Claude 데스크톱 앱이나 claude.ai에서 **설정 → 플러그인 → 오른쪽 위 추가 → 커스텀 커넥터 추가**를 누른다. (메뉴가 다르면 설정에서 "커넥터"를 찾는다.)
 2. 주소에 `https://mcp.openart.ai/mcp` 를 넣고, 오픈아트 계정으로 로그인한다. API 키는 필요 없다.
 3. Claude Code에서 쓸 때는 터미널에 `claude mcp add --transport http openart https://mcp.openart.ai/mcp` 를 입력하고 로그인한다.
 4. 생성 비용은 오픈아트 웹사이트의 크레딧에서 나간다.
@@ -26,7 +26,7 @@
 
 ## 힉스필드
 
-1. Claude 설정 → 커넥터 → 커스텀 커넥터 추가 → 주소 `https://mcp.higgsfield.ai/mcp` → 힉스필드 계정으로 로그인.
+1. Claude 설정 → 플러그인 → 추가 → 커스텀 커넥터 추가 → 주소 `https://mcp.higgsfield.ai/mcp` → 힉스필드 계정으로 로그인.
 2. Claude Code에서는 `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` 후 로그인.
 - 힉스필드 MCP는 유료 구독이 있어야 쓸 수 있다.
 - 추천 링크 버튼은 프로그램 안에 넣어도 된다(2026-12-16 힉스필드 제휴팀 서면 확인).

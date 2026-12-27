@@ -52,6 +52,13 @@ Claude Code에서 아래 두 줄을 입력합니다.
 /plugin install ashdoor-film-kit@ashdoor
 ```
 
+### claude.ai·Claude 앱에서 쓸 때
+
+1. 설정 → 기능에서 **파일 생성 및 편집**이 켜져 있는지 봅니다.
+2. 설정 → 플러그인 → 추가 → **플러그인 업로드**에서 claude.ai용 압축 파일을 풀지 않고 그대로 올립니다.
+3. 같은 추가 메뉴의 **커스텀 커넥터 추가**에 `https://mcp.openart.ai/mcp`를 넣고 로그인합니다.
+4. **새 채팅**에서 "필름 키트 스킬로 …"라고 말합니다. 여기서는 계획·견적·생성까지 됩니다.
+
 ## 영상 사이트 연결
 
 - 오픈아트: Claude Code에서 `claude mcp add --transport http openart https://mcp.openart.ai/mcp`
