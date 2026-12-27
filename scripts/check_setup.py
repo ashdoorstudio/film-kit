@@ -1,4 +1,4 @@
-"""필름 키트 준비 점검: 파이썬 버전과 ffmpeg·ffprobe가 있는지 확인한다."""
+"""Film Kit setup check: Python version, ffmpeg and ffprobe."""
 import shutil, subprocess, sys
 
 try:
@@ -8,9 +8,9 @@ except Exception:
 
 def main():
     ok = True
-    print(f"파이썬 {sys.version.split()[0]}")
+    print(f"Python {sys.version.split()[0]}")
     if sys.version_info < (3, 8):
-        print("  없음: 파이썬 3.8 이상이 필요해요. https://www.python.org/downloads/")
+        print("  Missing: Python 3.8 or later is required. https://www.python.org/downloads/")
         ok = False
     for tool in ("ffmpeg", "ffprobe"):
         path = shutil.which(tool)
@@ -19,12 +19,12 @@ def main():
             print(f"  OK {tool}: {ver}")
         else:
             ok = False
-            print(f"  없음: {tool}가 없어요.")
+            print(f"  Missing: {tool}")
     if not ok:
-        print("\nffmpeg 설치: 윈도우는 터미널에서  winget install Gyan.FFmpeg  ,"
-              " 맥은  brew install ffmpeg  . 설치 후 터미널을 새로 열어 주세요.")
+        print("\nInstall ffmpeg: on Windows run  winget install Gyan.FFmpeg  ,"
+              " on Mac run  brew install ffmpeg  . Then open a new terminal.")
         sys.exit(1)
-    print("\n준비 끝.")
+    print("\nReady.")
 
 if __name__ == "__main__":
     main()

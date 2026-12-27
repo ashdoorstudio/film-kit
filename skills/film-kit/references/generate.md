@@ -1,43 +1,44 @@
-# 생성 절차 (7단계)
+# Generation procedure (step 7)
 
-비용이 드는 단계다. 아래 순서를 한 칸도 건너뛰지 않는다.
+This step costs money. Do not skip any line.
 
-## 공통 규칙
+## Common rules
 
-1. **견적 → 승인 → 생성.** 생성 직전에 그 묶음의 실제 설정(모델·길이·화질·화면비·레퍼런스 수)으로 가격을 다시 조회하고, "묶음 N개 × 크레딧 = 합계"를 보여 준 뒤 사용자가 "생성"이라고 답해야만 제출한다. "알아서 해"는 생성 승인으로 보지 않는다.
-2. **한 번에 한 묶음부터.** 첫 묶음 하나만 먼저 생성해 결과를 함께 확인하고(8단계 검수), 괜찮으면 나머지를 제출한다. 사용자가 "전부 한 번에"라고 하면 그때 한꺼번에.
-3. **같은 것을 두 번 내지 않는다.** 제출 후 연결이 끊겨 결과를 모르면 다시 제출하지 말고 작업 번호로 상태부터 확인한다.
-4. **싼 미리보기 먼저 제안.** 드래프트(480p) 모델이 있으면 "먼저 드래프트로 동선을 확인할지"를 묻는다.
-5. 제출할 때마다 `project.json`의 `generations`에 {묶음 번호, 사이트, 모델, 설정, 작업 번호, 크레딧, 상태}를 적는다.
-6. 끝나면 결과 영상을 작업 폴더의 `film_project/clips/batch_01.mp4` 처럼 내려받는다(아래 "내려받기").
+1. **Quote → approval → generate.** Right before generating, look up the price again with that batch's real settings (model, length, resolution, aspect ratio, number of references), show "N batches × credits = total", and submit only when the user answers "generate" (or the same word in their language). "You decide" is not approval to generate.
+2. **One batch first.** Generate only the first batch, review it together (step 8), then submit the rest. Submit all at once only if the user asks for it.
+3. **Never submit the same thing twice.** If the connection drops after submitting, check the job by its id before doing anything else.
+4. **Offer the cheap preview.** If a draft (480p) model exists, ask whether to check the blocking with it first.
+5. After every submission, record {batch, site, model, settings, job id, credits, status} in `generations` in `project.json`.
+6. When it is done, download the result to `film_project/clips/batch_01.mp4` (see "Download").
 
-## 오픈아트
+## OpenArt
 
-1. `openart_model_list` → 모델·모드 고르기. 시트·플레이트 이미지를 쓰면 `element2video`(애매하면 이것), 첫 프레임을 그대로 쓰면 `image2video`, 이미지 없으면 `text2video`.
-2. `openart_model_form_get(model, mode)` → 받는 칸(params)을 확인한다. 칸 이름을 추측하지 않는다.
-3. 레퍼런스 이미지: 사용자가 오픈아트 업로드 창(`openart_upload_pick`)으로 올리게 하고, 받은 핸들(`upload:<id>`)을 그대로 params에 넣는다.
-4. `openart_model_cost(model, mode, params)` → 실제 가격. 승인받기.
+1. `openart_model_list` → choose model and mode. With sheet or plate images use `element2video` (also when unsure), with an exact first frame `image2video`, with no image `text2video`.
+2. `openart_model_form_get(model, mode)` → check which params it takes. Do not guess field names.
+3. Reference images: have the user upload them in the OpenArt upload window (`openart_upload_pick`) and pass the returned handle (`upload:<id>`) in params.
+4. `openart_model_cost(model, mode, params)` → the real price. Get approval.
 5. `openart_generate_video(model, mode, params, projectId?, folderId?)` → `historyId`.
-   - 처음 생성 전에 어느 프로젝트·폴더에 저장할지 사용자에게 묻는다.
-   - 결과 카드가 뜨는 앱이면 기다리지 말고 "만드는 중"이라고 알린 뒤 차례를 끝낸다. 글만 나오는 환경이면 `openart_creation_wait(historyId)`를 끝날 때까지 다시 부른다. `openart_creation_wait`가 없는 환경이면 `openart_creation_get(historyId)`를 답에 적힌 `pollAfterSeconds`만큼 기다렸다가 다시 부른다(5초 720p는 보통 1~3분).
-   - "어디에 저장할지"는 오픈아트 사이트 안 보관함의 프로젝트·폴더다(PC 폴더가 아니다). 사용자에게 물을 때 이 점을 같이 말한다. 프로젝트가 하나뿐이고 사용자가 상관없다고 하면 기본 프로젝트의 미분류에 둔다.
-6. 완성되면 결과 주소를 받아 내려받는다.
+   - Before the first generation, ask which project or folder to save in.
+   - In apps that show a result card, say it is being made and end the turn. In text-only environments call `openart_creation_wait(historyId)` until it finishes; if that tool does not exist, call `openart_creation_get(historyId)` again after the `pollAfterSeconds` it returns (a 5-second 720p clip usually takes 1-3 minutes).
+   - "Where to save" means a project or folder in the user's OpenArt library, not a folder on the computer. Say so when asking. If there is only one project and the user does not mind, leave it uncategorized in the default project.
+6. When it is finished, take the result URL and download it.
 
-## 힉스필드
+## Higgsfield
 
-- 힉스필드 MCP는 유료 구독자만 쓸 수 있다. 연결이 없으면 `connect.md`의 가입 안내.
-1. 레퍼런스 이미지: `media_upload`로 올리고 받은 media_id를 쓴다(인터넷 주소를 그대로 넣지 않는다).
-2. 모델: 사용자가 정하지 않으면 `model: "auto"`. 길이·화질·화면비를 바꾸려면 `models_explore`로 그 모델이 받는 값을 먼저 확인한다.
-3. `estimate_video_cost`로 같은 params의 가격을 받고 승인받는다. 견적이 돌려준 `quote_ref`로 그대로 생성할 수 있다(`params: {"ref": "<quote_ref>"}`).
-4. `generate_video` → 작업 번호. 여러 묶음은 `generate_video_batch` 한 번으로.
-5. `jobs_wait`로 끝날 때까지 기다린다(최대 15초씩, 다 끝날 때까지 반복). 실패하면 그 이유를 사용자에게 그대로 알린다.
-6. 결과 주소를 받아 내려받는다.
-- 크레딧이 모자라다는 거절이 오면 다시 시도하지 말고 사용자에게 알린다.
+- Beta: we have checked the connection and quotes, not generation. Tell the user before the first generation.
+- The Higgsfield MCP needs a paid subscription. If it is not connected, see the sign-up guidance in `connect.md`.
+1. Reference images: upload with `media_upload` and use the returned media_id (do not pass web URLs).
+2. Model: `model: "auto"` unless the user chooses one. To change length, resolution or aspect ratio, check the accepted values with `models_explore` first.
+3. Get the price for the same params with `estimate_video_cost` and get approval. You can generate from the returned `quote_ref` (`params: {"ref": "<quote_ref>"}`).
+4. `generate_video` → job id. For several batches use one `generate_video_batch`.
+5. `jobs_wait` until everything is finished (up to 15 seconds per call, repeat). If it fails, tell the user the reason as given.
+6. Take the result URL and download it.
+- If it is refused for lack of credits, do not retry; tell the user.
 
-## 내려받기
+## Download
 
-결과 주소(https)를 받으면:
+With the result URL (https):
 ```
-python "<플러그인>/scripts/download.py" "<결과 주소>" "film_project/clips/batch_01.mp4"
+python "<plugin>/scripts/download.py" "<result URL>" "film_project/clips/batch_01.mp4"
 ```
-`<플러그인>`은 이 스킬 폴더의 두 단계 위(플러그인 루트)다.
+`<plugin>` is the folder that contains `scripts/` (see "Where the scripts are" in `SKILL.md`).

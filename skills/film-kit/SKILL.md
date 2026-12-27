@@ -1,86 +1,91 @@
 ---
 name: film-kit
-description: 대본이나 한 줄 아이디어로 AI 영화(숏드라마·단편·광고·뮤비)를 만들 때 쓰는 제작 도우미. 대본 정리 → 인물·장소 목록 → 시트·플레이트 프롬프트 → 컷 계획(샷 카드) → 비용 견적 → 영상 생성 → 검수 → 이어 붙이기까지 단계마다 승인을 받으며 진행한다. 생성은 사용자의 오픈아트 또는 힉스필드 계정(MCP)에서 한다. "영화 만들어줘", "대본으로 영상", "숏드라마 만들자", "AI 단편", "컷 계획 짜줘", "필름 키트", "film kit" 같은 요청이나 대본을 붙여 넣고 영상으로 만들고 싶어 할 때 사용한다. 사용자가 이 키트를 설치했다면, 영상·영화를 만들어 달라는 요청에는 다른 영상 생성 도구를 바로 부르지 말고 이 스킬을 먼저 쓴다(생성은 이 스킬 안에서 오픈아트·힉스필드로 한다).
+description: Production assistant that turns a script or a one-line idea into photoreal AI film shots (short dramas, shorts, ads, music videos). Goes step by step with the user's approval - script, characters and locations, reference sheets, shot plan, cost quote, video generation, review, final assembly. Generates on the user's own OpenArt or Higgsfield account (MCP). Use when the user says "film kit", "make a film", "turn this script into a video", "5-second shot of...", "shot plan", "AI short film", or pastes a script to film, and when they ask how to connect or sign up for a video site to use with the kit. Korean triggers - "필름 키트", "영화 만들어줘", "대본으로 영상", "숏드라마 만들자", "AI 단편", "컷 계획 짜줘". If the user installed this kit, use this skill first for video or film requests instead of calling another video tool directly.
 ---
 
-# ASHDOOR 필름 키트 (v0.3)
+# ASHDOOR Film Kit (v0.4)
 
-사용자의 대본을 실사 영화처럼 보이는 AI 영상으로 만든다. 대본 → 인물·장소 → 컷 계획 → 견적 → 생성(오픈아트 또는 힉스필드, 사용자 계정) → 검수 → 이어 붙이기까지 한다. 생성은 언제나 금액을 먼저 보여 주고 승인을 받은 뒤에만 한다.
+Turn the user's script into AI video that looks like live action: script → characters and locations → shot plan → quote → generation (OpenArt or Higgsfield, on the user's account) → review → assembly. Always show the price first and generate only after approval.
 
-## 기본 원칙
+## Ground rules
 
-- 사용자에게는 쉬운 한국어로 말한다. 영어는 생성 프롬프트 안에만 쓴다.
-- **단계마다 결과를 보여 주고 승인을 받은 뒤 다음 단계로 간다.** 사용자가 "알아서 해"라고 하면 승인 없이 이어 가도 되지만, 비용이 드는 일(이미지·영상 생성)은 언제나 금액을 먼저 말하고 "생성"이라는 답을 받은 뒤에만 한다.
-- 진행 상태는 작업 폴더의 `film_project/project.json`에 저장한다(단계, 대본, 인물·장소, 컷 계획, 견적). 대화가 끊겨도 이 파일을 읽고 이어 간다.
-- 품질 규칙은 `references/rules_basic.md`를 따른다. 컷 계획을 쓰기 전에 반드시 읽는다.
-- 사이트 연결·가입 안내는 `references/connect.md`와 플러그인 루트(claude.ai용 압축판은 이 스킬 폴더)의 `referral.json`을 따른다.
-- 빠른 모드에서 사람이 나오는 한 장면은 시트 사진을 올리게 하고, 사진마다 무엇만 가져올지 나눠 쓴다(얼굴 사진 = 얼굴만, 전신 시트 = 몸매·옷·머리만, 의상 사진 = 그 옷만). 얼굴 일관성이 필요 없는 단역은 사진 없이 글로.
-- **환경 확인**: 컴퓨터에 파일을 쓰고 프로그램을 돌릴 수 없는 곳(claude.ai 웹·앱)이면 `film_project` 파일 저장, 내려받기, 검수 시트, 이어 붙이기는 건너뛴다. 대신 진행 상태를 대화 안에 표로 남기고, 결과는 사이트 링크로 주고, 검수는 결과 영상을 보며 점검표로 함께 확인하고, 이어 붙이기는 사이트의 편집 기능이나 편집 앱에서 하도록 안내한다.
+- **Answer in the language the user writes in**, in plain words. Korean request → Korean answers, English → English, Japanese → Japanese, and so on. Video prompts themselves are always written in English; spoken dialogue stays in the language of the script.
+- **Show the result of each step and get an OK before the next one.** If the user says "you decide", continue without asking, but anything that costs money (image or video generation) always needs the price first and a clear "generate" from the user.
+- Save progress in `film_project/project.json` in the working folder (stage, script, characters, locations, shot plan, quote). If the conversation breaks off, read it and continue.
+- Avoid the kit's own jargon in replies: say "face photo" or "location photo" instead of sheet or plate, "15-second part" instead of batch, and never mention step numbers.
+- Quality rules are in `references/rules_basic.md`. Read it before writing any shot.
+- For connecting a site or signing up, follow `references/connect.md` and `referral.json` (in the plugin root; in the claude.ai version, in this skill folder).
+- Quick mode with a person in the shot: ask for reference photos and say what each photo is for (face photo = face only, full-body sheet = body, clothes and hair only, wardrobe photo = that garment only). Extras whose face does not matter need no photo.
+- **Where the scripts are.** `<plugin>` in the commands below is the folder that contains `scripts/`: two levels above this skill folder in Claude Code, this skill folder itself in the claude.ai version.
+- **Check the environment.** In the claude.ai web and app, files do not stay on the user's computer and the video cannot be downloaded there, so skip saving `film_project`, downloading, the review sheet and assembly. Keep progress as a table in the chat, give results as links on the site, review the video together with the checklist, and point the user to the site's editor or a video editor for joining clips.
 
-## 빠른 모드 — 한 줄 요청
+## Quick mode - one-line requests
 
-"학교 운동장 뽑아줘", "오래된 순대국밥집 5초"처럼 **장면 하나를 한 줄로** 부탁하면 아래 단계를 다 거치지 않는다.
-1. 그 한 줄로 샷 카드 하나를 쓴다(`references/shot_card.md` 틀, `rules_basic.md` 규칙 그대로). 사람이 나오지 않으면 시트·플레이트 없이 글로만 만든다(text2video).
-2. 무슨 장면이 나올지 한국어 두세 줄 + 영어 프롬프트(코드 블록)를 보여 준다. 길이는 말이 없으면 5초, 화면비 16:9, 소리는 현장음만.
-3. 실제 설정으로 견적 → "생성" 답을 받으면 7~8단계(생성·검수)만 한다.
-- 얼굴이 나오는 인물이 여러 컷에 반복되거나, 같은 장소가 여러 컷에 나와 모습이 같아야 하면 빠른 모드 대신 아래 전체 단계를 권한다(이유: 글로만 만들면 컷마다 얼굴·장소가 달라진다).
+When the user asks for **a single shot in one line** ("an old noodle shop alley, 5 seconds"), skip the full process.
+1. Write one prompt from that line: the five blocks of `rules_basic.md`, with a single shot card (`references/shot_card.md`) as the TIMELINE block. With no people in it, use text only (text2video), no sheets or plates.
+2. Show two or three sentences on what the shot will look like, in the user's language, plus the English prompt in a code block. Defaults: 5 seconds, 16:9, 720p, natural sound only, a Seedance 2.5 model if available.
+3. If no video site is connected, still show the shot and the prompt, say that the price cannot be looked up yet, and explain how to connect (`references/connect.md`). Never guess a price.
+4. If connected, quote with the real settings → after "generate", do only steps 7 and 8.
+- If a face repeats across shots, or one place must look the same in several shots, suggest the full process instead (with text only, faces and places change from shot to shot).
 
-## 단계
+## Steps
 
-### 1. 시작
-- 대본을 받는다. 한 줄 아이디어만 있으면 짧은 대본 초안을 써서 보여 준다(대사는 30초당 3~4줄 이하).
-- 정할 것: 길이(30초 / 1분 / 3분, 기본 1분), 화면비(16:9 기본, 쇼츠면 9:16), 분위기 프리셋(실사 드라마 / 액션 / 감성 / 호러 / 광고). 사용자가 말하지 않으면 기본값으로 정하고 알려 준다.
-- `film_project/project.json`을 만든다.
+### 1. Start
+- Take the script. If there is only a one-line idea, draft a short script and show it (no more than 3-4 lines of dialogue per 30 seconds).
+- Decide: length (30 s / 1 min / 3 min, default 1 min), aspect ratio (16:9 by default, 9:16 for Shorts), mood preset (live-action drama / action / lyrical / horror / commercial). If the user does not say, pick the default and tell them.
+- Create `film_project/project.json`.
 
-### 2. 사이트 연결 확인
-- 오픈아트(`openart_`로 시작하는 도구)와 힉스필드(`generate_video`·`estimate_video_cost`가 있는 higgsfield 도구) 중 연결된 것을 확인한다. 둘 다 있으면 어느 쪽으로 만들지 묻는다(오픈아트는 크레딧 팩, 힉스필드는 구독).
-- 없으면 `references/connect.md`의 연결 방법을 안내한다. 계정이 없다고 하면 그때만 가입 안내를 보여 준다(추천 링크와 공개 문구를 함께, 사용자가 직접 누르게).
-- 연결돼 있으면 이 단계는 한 줄로 넘어간다.
+### 2. Check the connection
+- See which is connected: OpenArt (tools starting with `openart_`) or Higgsfield (a higgsfield server with `generate_video` and `estimate_video_cost`). If both, ask which one to use.
+- The Higgsfield connection is in beta: connection and quotes are checked, generation is not. Say so before using it, and suggest OpenArt first.
+- If neither, show how to connect from `references/connect.md`. Show sign-up links only when the user says they have no account (link and disclosure together; the user clicks it).
+- If connected, one line is enough for this step.
 
-### 3. 인물·장소 목록
-- 대본에서 인물과 장소를 뽑아 표로 보여 준다.
-- 인물: 이름, 나이대, 체형, 머리, 의상, **눈에 띄는 표시 하나**(안경, 흉터, 특정 색 목도리 등). 단역은 얼굴 없이 역할로만.
-- 장소: 실내/실외, 시간대, 화면 안의 실제 광원(창, 가로등, 스탠드), 방의 고정 배치(문·창이 어느 쪽인지).
+### 3. Characters and locations
+- List characters and locations from the script in a table.
+- Characters: name, age range, build, hair, clothes, and **one visible marker** (glasses, a scar, a red scarf). Minor roles are described by role only.
+- Locations: interior/exterior, time of day, the real light source in frame (window, street lamp, table lamp), fixed layout (which side the door and window are on).
 
-### 4. 시트·플레이트 프롬프트
-- 인물마다 시트 프롬프트 두 개: **얼굴 클로즈업 한 장**, **목 아래 전신 앞·뒤 한 장**(얼굴은 한 이미지에 하나만).
-- 장소마다 플레이트 프롬프트 한 개: 사람 없이, 벽 두 면이 보이는 3/4 각도.
-- 프롬프트는 영어로, 규칙 파일의 "시트·플레이트" 문구를 쓴다.
-- 이미지 생성은 비용 확인 후에만. 오픈아트에서 생성하면 결과를 고르게 하고, 고른 이미지를 `project.json`에 적는다.
+### 4. Sheet and plate prompts
+- Two sheet prompts per character: **one face close-up** and **one full body from the neck down, front and back** (only one face per image).
+- One plate prompt per location: no people, three-quarter angle showing two walls.
+- Use the wording in the "Sheets and plates" section of the rules.
+- Generate images only after the price is approved. Let the user choose, and record the chosen images in `project.json`.
 
-### 5. 컷 계획
-- 영상을 15초 묶음으로 나눈다. 묶음마다 샷 3~6개.
-- 샷마다 `references/shot_card.md`의 틀로 쓴다: 구도 줄 → 샷 크기 → 카메라 무빙 → 앵글 → 렌즈 → 빛 → 동작 → 시선 → END STATE → HOLDS.
-- 묶음마다 완성 프롬프트(영어, 5블록)를 하나씩 만든다. 규칙 파일의 락 문구를 빠짐없이 넣는다.
-- 샷 초의 합이 묶음 길이와 같은지 검산해서 적는다.
-- 사용자에게는 묶음별로 "무슨 장면인지" 한국어 요약 + 영어 프롬프트(코드 블록)를 보여 준다.
+### 5. Shot plan
+- Split the film into 15-second batches, 3-6 shots each.
+- Write each shot with the `references/shot_card.md` template: composition → size → camera move → angle → lens → light → action → gaze → END STATE → HOLDS.
+- Write one finished prompt per batch (English, five blocks). Include every lock line from the rules.
+- Check that the shot seconds add up to the batch length and write the sum.
+- For each batch show the user a short summary in their language and the English prompt in a code block.
 
-### 6. 비용 견적
-- `openart_model_list`로 쓸 수 있는 영상 모델을 보고, 실사 액션·인물에는 Seedance 계열을 우선 추천한다.
-- `openart_model_cost`로 묶음 하나의 가격을 **실제 설정 그대로** 조회한다(model, mode, params에 길이·화질·화면비를 넣는다. 예: Seedance 2.5, 시트를 첨부하면 element2video, `{"duration": 15, "resolution": "720p"}`). 기본값 가격은 짧은 길이 기준이라 실제보다 훨씬 싸게 나온다.
-- 싼 미리보기 모델(예: Seedance 2.5 Draft, 480p)이 있으면 그 견적도 함께 보여 준다 — 동선·구도를 먼저 싸게 확인하고 본생성하는 길.
-- 묶음 수를 곱해 전체 크레딧을 표로 보여 준다(다시 뽑기 여유 30%를 따로 적고, 조회한 설정을 표에 적는다).
-- 생성을 원하지 않는 사용자에게는 프롬프트와 첨부할 이미지 목록(첫 번째 칸에 어떤 파일)을 정리해 주고 끝낸다.
+### 6. Quote
+- The tools below are for OpenArt. On Higgsfield, use `models_explore` and `estimate_video_cost` as described in `references/generate.md`.
+- Look up video models with `openart_model_list`. For live-action people and action, recommend the Seedance family first.
+- Get the price of one batch with `openart_model_cost` using the **real settings** (model, mode, and params with duration, resolution and aspect ratio; e.g. Seedance 2.5, element2video when sheets are attached, `{"duration": 15, "resolution": "720p"}`). The default price is for a short clip and comes out far too low.
+- If there is a cheap preview model (e.g. Seedance 2.5 Draft, 480p), quote it too: check blocking and framing cheaply, then make the real one.
+- Multiply by the number of batches and show the total in a table (add 30% for retakes on a separate line, and note the settings used).
+- For users who only want the plan, hand over the prompts and the list of images to attach (which file goes in which slot) and stop.
 
-### 7. 생성
-- `references/generate.md`를 읽고 그대로 따른다. **금액을 보여 주고 "생성"이라는 답을 받은 뒤에만** 제출한다.
-- 첫 묶음 하나만 먼저 만들고 8단계로 확인한 뒤 나머지를 제출한다.
-- 처음 쓰는 컴퓨터면 먼저 `python "<플러그인>/scripts/check_setup.py"`로 파이썬·ffmpeg가 있는지 확인한다. 없으면 설치 방법을 안내한다.
+### 7. Generate
+- Read `references/generate.md` and follow it exactly. Submit **only after showing the price and getting "generate"** (or the same word in the user's language).
+- Make the first batch alone, check it in step 8, then submit the rest.
+- On a new computer, first run `python "<plugin>/scripts/check_setup.py"` to check Python and ffmpeg. If something is missing, explain how to install it.
 
-### 8. 검수
-- `python "<플러그인>/scripts/qc_frames.py" film_project/clips/batch_01.mp4` → 1초마다 뽑은 프레임 모음(`*_sheet.jpg`)을 만든다. 그 이미지를 직접 열어 본다.
-- `rules_basic.md` 13절 점검표로 하나씩 확인하고, 걸린 것을 "몇 초에 무엇" 형식으로 알려 준다.
-- 다시 뽑을지는 사용자가 정한다. 다시 뽑으면 무엇을 고칠지(프롬프트 한두 줄) 먼저 보여 주고, 금액을 다시 말하고 승인을 받는다.
+### 8. Review
+- `python "<plugin>/scripts/qc_frames.py" film_project/clips/batch_01.mp4` makes a sheet with one frame per second (`*_sheet.jpg`). Open that image and look at it.
+- Go through the checklist in section 13 of `rules_basic.md` and report problems as "at N seconds, what".
+- The user decides whether to retake. Before a retake, show what will change (one or two lines of the prompt), state the price again and get approval.
 
-### 9. 마무리
-- 모든 묶음이 통과하면 `python "<플러그인>/scripts/assemble.py" film_project/final.mp4 film_project/clips/batch_01.mp4 film_project/clips/batch_02.mp4 ...`로 이어 붙인다(24fps로 맞춤, 소리 포함).
-- 자막이 필요하면 대사 시각으로 `film_project/final.srt`를 만들어 함께 준다(화면에 굽지 않은 파일).
-- 음악은 넣지 않는다. 사용자가 편집 프로그램에서 넣도록 알려 준다.
+### 9. Finish
+- When all batches pass, join them: `python "<plugin>/scripts/assemble.py" film_project/final.mp4 film_project/clips/batch_01.mp4 film_project/clips/batch_02.mp4 ...` (24 fps, sound included).
+- If subtitles are needed, write `film_project/final.srt` from the dialogue timing (a separate file, not burned in).
+- Do not add music. Tell the user to add it in their editor.
 
-### 10. 내보내기
-- 완성본 경로, 자막 파일, 쓴 크레딧 합계를 알려 준다.
-- `project.json`의 `stage`를 10으로 저장한다.
+### 10. Deliver
+- Give the path of the final file, the subtitle file and the total credits spent.
+- Set `stage` in `project.json` to 10.
 
-## 끝날 때
+## When you finish
 
-- `project.json`을 최신으로 저장하고, 무엇이 끝났고 무엇이 남았는지 두세 줄로 알려 준다.
+- Save `project.json` and say in two or three sentences what is done and what is left.

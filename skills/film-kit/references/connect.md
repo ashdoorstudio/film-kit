@@ -1,36 +1,34 @@
-# 생성 사이트 연결 안내
+# Connecting a generation site
 
-## 오픈아트 (기본)
+## OpenArt (default)
 
-1. Claude 데스크톱 앱이나 claude.ai에서 **설정 → 플러그인 → 오른쪽 위 추가 → 커스텀 커넥터 추가**를 누른다. (메뉴가 다르면 설정에서 "커넥터"를 찾는다.)
-2. 주소에 `https://mcp.openart.ai/mcp` 를 넣고, 오픈아트 계정으로 로그인한다. API 키는 필요 없다.
-3. Claude Code에서 쓸 때는 터미널에 `claude mcp add --transport http openart https://mcp.openart.ai/mcp` 를 입력하고 로그인한다.
-4. 생성 비용은 오픈아트 웹사이트의 크레딧에서 나간다.
+1. In the Claude app or claude.ai: **Settings → Plugins → Add (top right) → Add custom connector**. (If the menu looks different, look for "Connectors" in Settings.) For Korean users the menu reads 설정 → 플러그인 → 추가 → 커스텀 커넥터 추가.
+2. Enter `https://mcp.openart.ai/mcp` and log in with an OpenArt account. No API key is needed.
+3. For Claude Code, run `claude mcp add --transport http openart https://mcp.openart.ai/mcp` in a terminal and log in.
+4. Generation is paid with the credits on the user's OpenArt account.
 
-## 계정이 없을 때 — 가입 안내 규칙
+## Higgsfield
 
-- 사용자가 계정이 없다고 하거나 연결에 실패해 가입이 필요할 때만 보여 준다. 이미 연결된 사용자에게는 보여 주지 않는다.
-- 플러그인 루트의 `referral.json`을 읽는다. 그 사이트의 `referral` 값이 있으면 그 링크를, 비어 있으면 `signup` 주소를 보여 준다.
-- 추천 링크를 보여 줄 때는 **반드시** `disclosure_ko` 문구를 링크 바로 옆에 함께 쓴다.
-- 링크를 대신 열거나 자동으로 이동시키지 않는다. 사용자가 직접 누른다.
-- `in_app_allowed`가 false인 사이트는 추천 링크 대신 `signup` 주소만 보여 준다.
+1. Same menu → Add custom connector → `https://mcp.higgsfield.ai/mcp` → log in with a Higgsfield account.
+2. For Claude Code: `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp`, then log in.
+- The Higgsfield MCP works only with a paid subscription.
 
-예:
-> 오픈아트 계정이 없으면 여기서 가입하세요 → [링크]
-> (제작자 추천 링크예요. 이 링크로 결제하면 제작자가 수수료를 받고, 여러분이 내는 금액은 같아요.)
+## PixVerse
 
-- 가입 안내를 보여 줄 때 `independence_ko` 문구(독립 도구이며 공식 제품이 아님)도 한 번 함께 적는다.
-- 사이트 로고나 브랜드 그림은 쓰지 않는다. 링크는 글자로만.
-- 링크는 사용자의 **기본 브라우저**에서 열리고, 같은 브라우저에서 바로 가입해야 추천이 잡힌다고 알려 준다(다른 브라우저나 앱에서 가입하면 안 잡힘).
-- 추천 링크는 `referral.json`에 적힌 그대로 쓴다. 단축 주소나 다른 페이지 주소로 바꾸지 않는다.
+Coming in a later version.
 
-## 힉스필드
+## No account yet - rules for showing sign-up links
 
-1. Claude 설정 → 플러그인 → 추가 → 커스텀 커넥터 추가 → 주소 `https://mcp.higgsfield.ai/mcp` → 힉스필드 계정으로 로그인.
-2. Claude Code에서는 `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` 후 로그인.
-- 힉스필드 MCP는 유료 구독이 있어야 쓸 수 있다.
-- 추천 링크 버튼은 위 가입 안내 규칙대로 보여 준다.
+- Show them only when the user says they have no account or the connection fails for lack of one. Never show them to users who are already connected.
+- Read `referral.json`. If the site has a `referral` value, show that link; if it is empty, show the `signup` address.
+- With a referral link, **always** put the disclosure right next to it: `disclosure_en` for English, `disclosure_ko` for Korean, the same sentence translated for other languages.
+- Do not open the link or redirect the user. The user clicks it.
+- If `in_app_allowed` is false or missing for a site, show only its `signup` address.
+- Show the `independence_en` / `independence_ko` sentence once with the sign-up guidance.
+- Text links only, no site logos or brand images.
+- Tell the user to open the link in their default browser and sign up in that same browser.
+- Use the referral link exactly as written in `referral.json`. Do not shorten it or point it to another page.
 
-## 픽스버스
-
-다음 판에서 추가한다.
+Example:
+> No Higgsfield account yet? Sign up here → [link]
+> (Creator referral link: if you sign up and pay through it, the creator earns a commission. Your price stays the same.)

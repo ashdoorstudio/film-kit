@@ -1,5 +1,5 @@
 {
-  "_note": "사이트별 가입 주소와 제작자 추천 링크. referral이 비어 있으면 signup 주소를 보여 준다.",
+  "_note": "Sign-up addresses and creator referral links per site. If \"referral\" is empty, show \"signup\".",
   "openart": {
     "signup": "https://openart.ai",
     "referral": ""
@@ -8,12 +8,14 @@
     "signup": "https://higgsfield.ai",
     "referral": "https://higgsfield.ai?fpr=ashdoorstudio",
     "in_app_allowed": true,
-    "_rules": "보이는 버튼·사용자가 직접 클릭할 때만. 링크는 적힌 그대로 쓰고 단축·리다이렉트하지 않는다. 기본 브라우저로 열고 그 브라우저에서 가입해야 연결된다. 공개 문구는 링크 바로 옆. 로고 없이 글자로만."
+    "_rules": "Show only as a visible link the user clicks. Use the link exactly as written, no shortening or redirects. Open in the default browser and sign up in that same browser. Put the disclosure right next to the link. Text only, no logos."
   },
   "pixverse": {
     "signup": "https://pixverse.ai",
     "referral": ""
   },
+  "disclosure_en": "Creator referral link: if you sign up and pay through it, the creator earns a commission. Your price stays the same.",
   "disclosure_ko": "제작자 추천 링크예요. 이 링크로 결제하면 제작자가 수수료를 받고, 여러분이 내는 금액은 같아요.",
+  "independence_en": "This is an independent tool by ASHDOOR STUDIO, not an official product of OpenArt, Higgsfield or PixVerse.",
   "independence_ko": "이 도구는 ASHDOOR STUDIO가 만든 독립 도구이며, 오픈아트·힉스필드·픽스버스의 공식 제품이 아닙니다."
 }

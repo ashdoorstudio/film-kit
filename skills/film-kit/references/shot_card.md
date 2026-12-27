@@ -1,6 +1,6 @@
-# 샷 카드 틀
+# Shot card template
 
-샷마다 이 순서로 쓴다. 사용자에게는 한국어 요약을, 프롬프트에는 영어를 쓴다.
+Write every shot in this order. The user sees a summary in their own language; the prompt is in English.
 
 ```
 SHOT 2 (3.0–6.5s, 3.5s)
@@ -12,12 +12,12 @@ LENS: 65mm, shallow depth of field, focus on A's nearest eye
 LIGHT: window light from screen left on A's face; background falls to neutral grey
 ACTION: A sets the cup down, fingers stay on it a beat too long.
 GAZE: A → the cup, then → B's face. B → A.
-DIALOGUE: A, facing B, says to him: "괜차나." (B's mouth stays closed)
+DIALOGUE: A, facing B, says to him: "I'm fine." (B's mouth stays closed)
 END STATE: A's hand rests beside the cup, eyes on B.
 HOLDS: camera height unchanged; B stays on screen right.
 ```
 
-## 묶음 머리말 (15초 묶음마다 맨 앞)
+## Batch header (at the top of every 15-second batch)
 
 ```
 BATCH 1 of 4 — 15 s
@@ -27,6 +27,6 @@ PROP TABLE: exactly two people (A, B); one paper cup; a wooden table. Nothing el
 SHOTS: 3.0 + 3.5 + 4.5 + 4.0 = 15.0 s
 ```
 
-## 묶음 첫 샷
+## First shot of a batch
 
-새 장소의 첫 묶음은 장소 전체가 보이는 와이드로 시작한다(인물 자리가 잡혀야 뒤 클로즈업에서 인물이 옮겨 다니지 않는다).
+The first batch in a new location opens on a wide shot that shows the whole place. It fixes where everyone stands, so people do not jump around in the close-ups that follow.

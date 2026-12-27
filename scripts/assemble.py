@@ -1,6 +1,6 @@
-"""묶음 영상 이어 붙이기.  python assemble.py <완성본.mp4> <묶음1.mp4> <묶음2.mp4> ...
-모든 묶음을 첫 묶음의 크기, 24fps, 48kHz 스테레오로 맞춘 뒤 이어 붙인다.
-소리가 없는 묶음은 그 길이만큼 무음을 채운다."""
+"""Join batch clips.  python assemble.py <final.mp4> <batch1.mp4> <batch2.mp4> ...
+Fits every clip to the size of the first one, 24 fps, 48 kHz stereo, then joins them.
+Clips without sound get silence of the same length."""
 import json, subprocess, sys
 
 try:
@@ -22,7 +22,7 @@ def probe(path):
 
 def main():
     if len(sys.argv) < 3:
-        sys.exit("사용법: python assemble.py <완성본.mp4> <묶음1.mp4> [묶음2.mp4 ...]")
+        sys.exit("Usage: python assemble.py <final.mp4> <batch1.mp4> [batch2.mp4 ...]")
     out, clips = sys.argv[1], sys.argv[2:]
     infos = [probe(c) for c in clips]
     w, h = infos[0][0], infos[0][1]
@@ -44,7 +44,7 @@ def main():
            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "18", "-preset", "medium",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True)
-    print(f"완성: {out} ({sum(i[3] for i in infos):.1f}초)")
+    print(f"Done: {out} ({sum(i[3] for i in infos):.1f} s)")
 
 
 if __name__ == "__main__":
