@@ -1,5 +1,5 @@
 {
-  "_note": "제휴 승인 후 각 사이트의 추천 링크로 바꾼다. 비어 있으면 일반 가입 주소를 보여 준다.",
+  "_note": "사이트별 가입 주소와 제작자 추천 링크. referral이 비어 있으면 signup 주소를 보여 준다.",
   "openart": {
     "signup": "https://openart.ai",
     "referral": ""
@@ -8,7 +8,7 @@
     "signup": "https://higgsfield.ai",
     "referral": "https://higgsfield.ai?fpr=ashdoorstudio",
     "in_app_allowed": true,
-    "_rules": "12-16 힉스필드 승인 메일: 보이는 버튼·사용자가 직접 클릭이면 허용. 링크는 대시보드의 홈 추천 링크 그대로(higgsfield.ai?fpr=이름), 단축·리다이렉트 금지. 기본 브라우저로 열고 그 브라우저에서 가입해야 잡힘. 공개 문구는 버튼 바로 옆. 로고 금지(텍스트 버튼만). 수수료는 구독·갱신·업그레이드 12개월, API·크레딧 팩 제외."
+    "_rules": "보이는 버튼·사용자가 직접 클릭할 때만. 링크는 적힌 그대로 쓰고 단축·리다이렉트하지 않는다. 기본 브라우저로 열고 그 브라우저에서 가입해야 연결된다. 공개 문구는 링크 바로 옆. 로고 없이 글자로만."
   },
   "pixverse": {
     "signup": "https://pixverse.ai",

@@ -29,7 +29,7 @@
 1. Claude 설정 → 플러그인 → 추가 → 커스텀 커넥터 추가 → 주소 `https://mcp.higgsfield.ai/mcp` → 힉스필드 계정으로 로그인.
 2. Claude Code에서는 `claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp` 후 로그인.
 - 힉스필드 MCP는 유료 구독이 있어야 쓸 수 있다.
-- 추천 링크 버튼은 프로그램 안에 넣어도 된다(2026-12-16 힉스필드 제휴팀 서면 확인).
+- 추천 링크 버튼은 위 가입 안내 규칙대로 보여 준다.
 
 ## 픽스버스
 
