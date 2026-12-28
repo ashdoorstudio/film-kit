@@ -13,7 +13,7 @@ The rules inside come from mistakes we made while producing the AI film channel 
 - separate face and full-body references, so the face stays the same
 - natural sound only, no background music (add music in your editor)
 
-See it: https://ashdoor-studio.vercel.app/film-kit-en
+See it: https://film-kit.ashdoorstudio.workers.dev/en
 
 ## How to use it
 
@@ -44,7 +44,7 @@ The kit writes the long prompt. It always shows the price first and generates on
 ### claude.ai or the Claude app
 
 1. In Settings → Capabilities, make sure **file creation** (code execution) is on.
-2. Download the claude.ai zip from https://ashdoor-studio.vercel.app/film-kit-en and do not unzip it.
+2. Download the claude.ai zip from https://film-kit.ashdoorstudio.workers.dev/en and do not unzip it.
 3. Settings → Plugins → Add → **Upload plugin**, choose the zip, then Upload.
 4. In the same Add menu choose **Add custom connector**, enter `https://mcp.openart.ai/mcp` and log in.
 5. Start a **new chat** and say "Use the Film Kit skill to ...". Here it covers planning, quote and generation.

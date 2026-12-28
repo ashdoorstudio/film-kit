@@ -57,7 +57,7 @@ Claude Code에서 아래 두 줄을 입력합니다.
 ### claude.ai·Claude 앱에서 쓸 때
 
 1. 설정 → 기능에서 **파일 생성 및 편집**이 켜져 있는지 봅니다.
-2. 설정 → 플러그인 → 추가 → **플러그인 업로드**에서 claude.ai용 압축 파일(https://ashdoor-studio.vercel.app/film-kit 에서 받기)을 풀지 않고 그대로 올립니다.
+2. 설정 → 플러그인 → 추가 → **플러그인 업로드**에서 claude.ai용 압축 파일(https://film-kit.ashdoorstudio.workers.dev 에서 받기)을 풀지 않고 그대로 올립니다.
 3. 같은 추가 메뉴의 **커스텀 커넥터 추가**에 `https://mcp.openart.ai/mcp`를 넣고 로그인합니다.
 4. **새 채팅**에서 "필름 키트 스킬로 …"라고 말합니다. 여기서는 계획·견적·생성까지 됩니다.
 
@@ -82,5 +82,5 @@ Claude Code에서 아래 두 줄을 입력합니다.
 
 ---
 이 키트는 ASHDOOR STUDIO가 만든 독립 도구이며, 오픈아트·힉스필드·픽스버스의 공식 제품이 아닙니다.
-만든 곳: ASHDOOR STUDIO · 유튜브·인스타그램 @ashdoorstudio · https://ashdoor-studio.vercel.app/film-kit
+만든 곳: ASHDOOR STUDIO · 유튜브·인스타그램 @ashdoorstudio · https://film-kit.ashdoorstudio.workers.dev
 이용 조건은 `LICENSE`를 보세요.

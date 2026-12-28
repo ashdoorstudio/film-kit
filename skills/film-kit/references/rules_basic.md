@@ -2,7 +2,7 @@
 
 Rules ASHDOOR STUDIO confirmed on real generations. Apply all of them when writing shot plans and prompts. Put the quoted lines into the prompt as they are.
 
-**No people in the shot?** Skip sections 4, 11 and 12, write "zero people" in the prop table, and drop the words about faces, eyes, heads, shoulders and skin from the other lines (focus on the main object instead). Naming a person can make the model draw one.
+**No people in the shot?** Skip the Hands part and sections 4, 11 and 12, write "zero people" in the prop table, and drop the words about faces, eyes, heads, shoulders and skin from the other lines (focus on the main object instead). Naming a person can make the model draw one.
 
 ## 1. Five blocks per prompt
 
@@ -24,6 +24,14 @@ Write every video prompt in this order.
 List every person and object allowed in the video, then close the list. Nothing outside it should appear.
 `PROP TABLE — this video only: exactly two people (A, B); one paper coffee cup in A's right hand; a wooden table. Nothing else appears.`
 List only what is visible. If you name something that should stay off screen, the model will draw it.
+
+### Hands - only when hands are clearly visible
+
+For close or medium shots where someone holds or does something. In wide shots leave this out. This is a preventive rule - hands rarely went wrong in our own generations - so one or two lines are enough.
+- One object per hand, and say which hand: `the cup stays in A's right hand; A's left hand is empty and relaxed at her side.` Two similar objects in the same hands tend to merge into one.
+- One simple action per shot, with a target: `her right hand sets the cup down on the table`, not "she moves her hands".
+- For a close-up of hands: `Each hand has five fingers, natural joints and a relaxed grip.`
+- If an object passes from one person to another, finish the handover inside one shot, then cut.
 
 ## 4. Gaze lock - nobody looks into the lens
 
@@ -97,7 +105,7 @@ Go through the result together.
 2. Did left/right or the direction of movement flip from the previous shot? (If so, mirroring it in the edit can save it, as long as there is no lettering, scar or other one-sided detail.)
    - Compare the room or place with its photo as well: which side the windows, doors and furniture are on, and which way the view outside runs.
 3. Did people appear or disappear? Is there an object that is not on the list?
-4. Do the face and clothes match the sheets?
+4. Do the face and clothes match the sheets? In close shots, are the hands natural and is each object still in the same hand?
 5. Is the main character standing dead center? (Scaling up 10-15% in the edit can move them to a third line.)
 6. Are the shadows hazy, or is the whole frame tinted one color?
 7. Is there misspelled lettering on signs or packaging?
