@@ -8,8 +8,9 @@ This step costs money. Do not skip any line.
 2. **One batch first.** Generate only the first batch, review it together (step 8), then submit the rest. Submit all at once only if the user asks for it.
 3. **Never submit the same thing twice.** If the connection drops after submitting, check the job by its id before doing anything else.
 4. **Offer the cheap preview.** If a draft (480p) model exists, ask whether to check the blocking with it first.
-5. After every submission, record {batch, site, model, settings, job id, credits, status} in `generations` in `project.json`.
-6. When it is done, download the result to `film_project/clips/batch_01.mp4` (see "Download").
+5. **Check the attachments before submitting**: two photos per person (face, full body), the place, any prop that matters, and a voice file for each speaking character if the model takes audio. Tell the user in one line what is attached and what is missing. If the model has no audio slot and there is dialogue, say so before spending credits.
+6. After every submission, record {batch, site, model, settings, job id, credits, status} in `generations` in `project.json`.
+7. When it is done, download the result to `film_project/clips/batch_01.mp4` (see "Download").
 
 ## OpenArt
 

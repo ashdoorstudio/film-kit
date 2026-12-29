@@ -3,7 +3,7 @@ name: film-kit
 description: Production assistant that turns a script or a one-line idea into photoreal AI film shots (short dramas, shorts, ads, music videos). Goes step by step with the user's approval - script, characters and locations, reference sheets, shot plan, cost quote, video generation, review, final assembly. Generates on the user's own OpenArt or Higgsfield account (MCP). Use when the user says "film kit", "make a film", "turn this script into a video", "5-second shot of...", "shot plan", "AI short film", or pastes a script to film, and when they ask how to connect or sign up for a video site to use with the kit. Korean triggers - "필름 키트", "영화 만들어줘", "대본으로 영상", "숏드라마 만들자", "AI 단편", "컷 계획 짜줘". If the user installed this kit, use this skill first for video or film requests instead of calling another video tool directly.
 ---
 
-# ASHDOOR Film Kit (v0.4)
+# ASHDOOR Film Kit (v0.5)
 
 Turn the user's script into AI video that looks like live action: script → characters and locations → shot plan → quote → generation (OpenArt or Higgsfield, on the user's account) → review → assembly. Always show the price first and generate only after approval.
 
@@ -15,7 +15,7 @@ Turn the user's script into AI video that looks like live action: script → cha
 - Avoid the kit's own jargon in replies: say "face photo" or "location photo" instead of sheet or plate, "15-second part" instead of batch, and never mention step numbers.
 - Quality rules are in `references/rules_basic.md`. Read it before writing any shot.
 - For connecting a site or signing up, follow `references/connect.md` and `referral.json` (in the plugin root; in the claude.ai version, in this skill folder).
-- Quick mode with a person in the shot: ask for reference photos and say what each photo is for (face photo = face only, full-body sheet = body, clothes and hair only, wardrobe photo = that garment only). Extras whose face does not matter need no photo.
+- Quick mode with a person in the shot: ask for reference photos and say what each photo is for (face photo = face only, full-body photo with the head in it = body, clothes and hair only, wardrobe photo = that garment only). Extras whose face does not matter need no photo.
 - **Where the scripts are.** `<plugin>` in the commands below is the folder that contains `scripts/`: two levels above this skill folder in Claude Code, this skill folder itself in the claude.ai version.
 - **Check the environment.** In the claude.ai web and app, files do not stay on the user's computer and the video cannot be downloaded there, so skip saving `film_project`, downloading, the review sheet and assembly. Keep progress as a table in the chat, give results as links on the site, review the video together with the checklist, and point the user to the site's editor or a video editor for joining clips.
 
@@ -47,7 +47,7 @@ When the user asks for **a single shot in one line** ("an old noodle shop alley,
 - Locations: interior/exterior, time of day, the real light source in frame (window, street lamp, table lamp), fixed layout (which side the door and window are on).
 
 ### 4. Sheet and plate prompts
-- Two sheet prompts per character: **one face close-up** and **one full body from the neck down, front and back** (only one face per image).
+- Two sheet prompts per character: **one face close-up** and **one full body from head to shoes, front and back**. Do not crop the full body at the neck, or the head comes out too big.
 - One plate prompt per location: no people, three-quarter angle showing two walls.
 - Use the wording in the "Sheets and plates" section of the rules.
 - Generate images only after the price is approved. Let the user choose, and record the chosen images in `project.json`.

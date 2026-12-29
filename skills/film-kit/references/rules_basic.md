@@ -10,12 +10,12 @@ Write every video prompt in this order.
 1. **REFERENCES** - one line per attached image: its role, what to take from it and what to ignore.
 2. **SUBJECT + LOCATION** - who is in it, the fixed layout of the place, each person's side of the screen.
 3. **TIMELINE** - seconds, action, gaze, END STATE and HOLDS for each shot.
-4. **CAMERA + AUDIO** - movement, lens, light, natural sound. No music (that comes in the edit).
+4. **CAMERA + AUDIO** - movement, lens, light, voices, natural sound. Never music (that comes in the edit) - see section 11.
 5. **STYLE + LOCK** - style line and lock lines.
 
 ## 2. Reference roles
 
-- Character sheet: `@image1 defines only her face, head shape and hair. Wardrobe comes from @image2. Do not copy poses from the character sheets.`
+- People get two photos each, a face close-up and a full-body photo: `@image1 defines only her face. @image2 defines only her body proportions, hairstyle and outfit; ignore the face in it. Do not copy poses from the photos.` With one photo alone, either the face or the body tends to drift.
 - The image wins over the text: `If the text and @image1 disagree about her appearance, @image1 wins.`
 - A location plate is a set, not a fixed frame: `@image3 is the set — use it for geometry, materials and light only. It is not a frame to reproduce; the camera and the people move freely inside this space.`
 
@@ -24,6 +24,8 @@ Write every video prompt in this order.
 List every person and object allowed in the video, then close the list. Nothing outside it should appear.
 `PROP TABLE — this video only: exactly two people (A, B); one paper coffee cup in A's right hand; a wooden table. Nothing else appears.`
 List only what is visible. If you name something that should stay off screen, the model will draw it.
+
+**A prop that matters to the story needs its own photo**, not only words: a phone, a letter, a weapon, a bag. The photo beats the text, so if the person in the photo has empty hands, they often stay empty in the video whatever the text says. `@image4 defines only the bag: shape, color and material. It is in A's right hand in every shot.`
 
 ### Hands - only when hands are clearly visible
 
@@ -75,27 +77,34 @@ AI puts people dead center, at eye level, facing front. That is the biggest reas
 
 - `END STATE:` what the frame looks like when the shot ends. It must differ from shot to shot.
 - `HOLDS:` one or two things that must not change during the shot, e.g. `HOLDS: camera height unchanged; she never stands up.`
+- **Carry changes into the next part.** Photos fix people and places, but nothing fixes what happened during the video: a broken window, a wet coat, a cup moved to another table. It goes back to normal in the next part unless you write it. Start every following part with: `STATE at the start: the window on the left wall is broken, glass on the floor below it; A's coat is wet; the cup is on the counter.`
 - The shot seconds add up to the batch length. Check every time: `2+3+4+3+3 = 15s`.
 
 ## 10. Sheets and plates
 
-- Face sheet (one face per image): `Photorealistic close-up portrait of [character], three-quarter view, both eyes visible, soft even light, neutral mid-grey background, natural unretouched skin with visible pores, documentary portrait realism, not a render.`
-- Full-body sheet (no face): `Full-body wardrobe reference of [outfit], front and back views, cropped at the neck — no head or face shown, neutral mid-grey background, even light.`
+Make two photos per character.
+- Face photo (one face per image, with glasses on if the character wears them): `Photorealistic close-up portrait of [character], facing the camera, both eyes visible, soft even light, neutral mid-grey background, natural unretouched skin with visible pores, documentary portrait realism, not a render.`
+- Full-body photo, head included: `Full-body reference of [character] in [outfit], front and back views at the same size, the whole figure from the top of the head to the shoes with space above the head, camera at waist height, natural adult head-to-body proportions, neutral mid-grey background, even light.` Do not crop it at the neck: with no head in the photo the model guesses the head size, and it comes out too big for the body.
 - Location plate: `Photorealistic empty [location], three-quarter angle showing two walls, eye level, [light source] as the only light, no people.`
 - What is not on the sheet is not in the video (name tags, badges, accessories): `Nothing that is not on the character sheet appears on her — no name tag, badge or extra jewelry.`
 
-## 11. Dialogue
+## 11. Dialogue and sound
 
 - No more than 3-4 lines per 30 seconds. One line is about 2 seconds.
 - One speaking mouth per shot. For the listener: `her mouth stays closed throughout`.
-- Write dialogue in the language it is spoken in. For Korean, spelling it the way it sounds improves pronunciation (keep standard spelling in subtitles): `먹었어 → 머거써`.
+- **Say why and how for every line**, not only who says it: what the person feels at that moment, then the voice - pitch, volume, speed, how the line ends. `A, startled by the door, says to B at the very moment she flinches, high and quick: "..."` Without this, lines come out flat, and a surprised line can arrive a second late.
+- If the site takes a reference voice, attach the same voice file for that character in every part. Otherwise the voice changes from part to part. If it does not, tell the user before generating.
+- Write dialogue in the language it is spoken in, in normal spelling. For Korean, if a word comes out wrong, respell only that word the way it sounds and try again (`쫄았네 → 쪼랐네`); names and everyday nouns stay in normal spelling. Neither way is a guarantee, so listen to every line.
+- Quotation marks are only for words that are spoken.
 - End trailing lines with `...`, not a long dash.
+- Sound line for every video: `Location sound and voices only. No background music, no score, no song, no instruments, from the first frame to the last.` Even one music word ("a radio plays a song") can bring music in, and separate parts will not match when you join them. Some models add music anyway, so listen before you accept a clip.
 
 ## 12. Emotion through the body
 
 Write visible changes, not the name of the feeling.
 - Tension → breath gets short, fingers tremble
 - Holding back tears → lips pressed tight, eyes get wet first, the mouth gives way later
+- **Write only the feeling the user asked for.** Do not add tears, wet eyes, a red nose or an audible gasp on your own: the model exaggerates them, and a warm scene turns into a sad one. For surprise use wide eyes and a body that stops; for cold use visible breath and raised shoulders.
 - A face that changes all at once looks like AI. Go eyes → head a second later → mouth.
 
 ## 13. Checklist after generation
@@ -109,3 +118,6 @@ Go through the result together.
 5. Is the main character standing dead center? (Scaling up 10-15% in the edit can move them to a third line.)
 6. Are the shadows hazy, or is the whole frame tinted one color?
 7. Is there misspelled lettering on signs or packaging?
+8. Does the head look too big for the body in full-body shots?
+9. Is there music, a wrong word, or a line that sounds flat? Did tears or a gasp appear that nobody asked for?
+10. Is everything that broke, moved or got wet in the last part still that way?

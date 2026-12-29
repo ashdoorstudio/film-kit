@@ -1,7 +1,7 @@
 {
   "name": "ashdoor-film-kit",
   "description": "Turn one line or a script into photoreal AI film shots: character and location sheets, shot plan, cost quote, generation on your own OpenArt or Higgsfield account, review and assembly. Answers in your language. (한국어 지원)",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "author": {
     "name": "ASHDOOR STUDIO",
     "url": "https://ashdoor-studio.vercel.app"
